@@ -83,8 +83,11 @@ services:
     healthcheck:
       disable: false
     labels:
-      - diun.watch_repo=false
-
+      - diun.enable=true
+      - diun.watch_repo=true
+      - diun.include_tags=^v\d+\.\d+\.\d+$
+      - diun.sort_tags=semver
+      - diun.max_tags=5
 
 networks:
   immich_net:
