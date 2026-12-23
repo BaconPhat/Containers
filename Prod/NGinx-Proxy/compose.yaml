@@ -24,7 +24,7 @@ services:
     networks:
       nginx-proxy_net:
       proxy_net:
-        ipv4_address: 172.30.0.2
+        ipv4_address: ${proxy_ip}
     env_file:
        - .env
     ports:
@@ -51,4 +51,4 @@ networks:
     driver: bridge
     ipam:
       config:
-        - subnet: 172.30.0.0/24 #Statice IP segment for NextCloud
+        - subnet: ${proxy_subnet}
