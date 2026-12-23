@@ -16,18 +16,12 @@
 # Start containers:: 
 #   docker compose up --detach
 
-
 services:
   pihole:
     container_name: ${container_name}
     image: ${image}
     restart: unless-stopped
-    ports:
-      - ${pihole_https}:443/tcp
-      - 53:53/tcp
-      - 53:53/udp
-    networks:
-      - pihole_net
+    network_mode: host
     environment:
       TZ: ${time_zone}
       PIHOLE_UID: ${pihole_pid}
@@ -35,8 +29,12 @@ services:
       FTLCONF_dns_domain_name: ${pihole_fqdn}
       FTLCONF_dns_hosts: ${pihole_dns_hosts}
       FTLCONF_dns_revServers: ${pihole_conditional_forwarding}
-      FTLCONF_dns_dnssec: true
+      #FTLCONF_dns_dnssec: true
       FTLCONF_dns_listeningMode: 'ALL'
+      FTLCONF_webserver_port: '${pihole_https}os,[::]:${pihole_https}os'
+      FTLCONF_ntp_ipv4_active: 'false'
+      FTLCONF_ntp_ipv6_active: 'false'
+      FTLCONF_ntp_sync_active: 'false'
     volumes:
       - '${pihole_config}/etc-pihole:/etc/pihole'
       - '${pihole_config}/etc-dnsmasq.d:/etc/dnsmasq.d'
