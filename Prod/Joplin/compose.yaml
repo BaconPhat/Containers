@@ -49,11 +49,12 @@ services:
     restart: unless-stopped
     networks: 
       - joplin_net
+      - proxy_net
     depends_on:
       joplin-db:
         condition: service_healthy
     ports:
-      - '${joplin_port}:22300'
+      - '127.0.0.1:${joplin_port}:22300'
     environment:
       TZ: ${time_zone}
       NTP_SERVER: ${joplin_ntp}
@@ -88,3 +89,5 @@ networks:
   joplin_net:
     name: joplin_net
     driver: bridge
+  proxy_net:
+    external: true
